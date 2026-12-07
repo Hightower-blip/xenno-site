@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Xenno</title>
+<meta name="description" content="Download Xenno Server for Mac, Windows or a network drive with Docker, then add the Xenno app to your TV.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Poiret+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Xenno Pictures, home"><b>Xenno</b><span>Pictures</span></a>
+    <nav aria-label="Main">
+      <a href="./#quality">Screen Match</a>
+      <a href="./#repertory">Repertory</a>
+      <a href="./#plans">Plans</a>
+      <a href="download.html" aria-current="page">Download</a>
+      <a href="faq.html">Questions</a>
+      <a class="btn small gold" href="beta.html">Join the beta</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Choose your platform</p>
+        <h1>Download Xenno</h1>
+        <p class="lead">First install Xenno Server on a computer or network drive that's on when you watch. Then add the app to your TV.</p>
+        <div class="actions"><a class="btn gold" href="#server">Get Xenno Server</a><a class="btn" href="#tv">Add your TV</a></div>
+        <p class="fine">Version 0.1, private beta · Free</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="step" id="server">
+        <p class="step-label">Step one</p>
+        <h2>Xenno Server</h2>
+        <p class="lead">The server looks after your library, fetches posters and details, and sends each film to your TV.</p>
+        <p class="note">Keep it on while you watch, on the same network as your TV. Wired is best for 4K; good Wi-Fi works.</p>
+        <div class="field invite"><label for="code">Your invite code</label><input id="code" autocomplete="off" maxlength="40" placeholder="From your invite email" style="letter-spacing:0.08em;text-transform:uppercase"><small>The beta is by invitation. <a href="beta.html">Join the beta</a> to get a code.</small><span class="note" id="code-note" role="status"></span></div>
+        <div class="dl">
+          <div class="card">
+            <h3>Mac <span class="tag">Beta</span></h3>
+            <p>Apple silicon (M1 and later). Everything it needs is included, and it runs from the menu bar.</p>
+            <div class="actions"><button class="btn gold" type="button" data-download="mac">Download for Mac</button></div>
+            <p class="note">Disc images (.iso) open here too.</p>
+          </div>
+          <div class="card">
+            <h3>Windows <span class="tag">Beta</span></h3>
+            <p>Windows 10 and 11, 64-bit. Everything it needs is included, and it runs from the icon by the clock.</p>
+            <div class="actions"><button class="btn gold" type="button" data-download="windows">Download for Windows</button></div>
+            <p class="note">Disc images (.iso) open here too.</p>
+          </div>
+          <div class="card">
+            <h3>Network drive or Linux <span class="tag">Docker</span></h3>
+            <p>For a NAS or any always-on Linux machine. Xenno reads your films where they are.</p>
+            <div class="actions"><a class="btn" href="#docker">Docker instructions</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" id="docker">
+        <p class="step-label">Docker</p>
+        <h2>On a network drive</h2>
+        <p class="lead">Runs on any NAS that supports containers. Give it your film folders, read-only, and a folder for its own data.</p>
+        <div class="chips" aria-label="Network drives that run Docker"><span class="chip">Synology (Container Manager)</span><span class="chip">QNAP (Container Station)</span><span class="chip">Unraid</span><span class="chip">TrueNAS SCALE</span><span class="chip">Asustor</span><span class="chip">TerraMaster</span><span class="chip">Any Linux with Docker</span></div>
+        <div>
+          <div class="tabs" role="tablist">
+            <button role="tab" aria-selected="true" aria-controls="tab-compose" id="t-compose">Docker Compose</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-run" id="t-run">Docker run</button>
+          </div>
+          <div class="code" id="tab-compose" role="tabpanel" aria-labelledby="t-compose"><button class="btn small copy" type="button">Copy</button><pre>services:
+  xenno:
+    image: ghcr.io/hightower-blip/xenno-server:latest
+    container_name: xenno
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - TZ=Europe/London
+    volumes:
+      - ./config:/config
+      - /path/to/films:/media/films:ro
+      - /path/to/tv:/media/tv:ro</pre></div>
+          <div class="code" id="tab-run" role="tabpanel" aria-labelledby="t-run" hidden><button class="btn small copy" type="button">Copy</button><pre>docker run -d --name xenno --restart unless-stopped \
+  -p 4000:4000 \
+  -e TZ=Europe/London \
+  -v /path/to/xenno-config:/config \
+  -v /path/to/films:/media/films:ro \
+  -v /path/to/tv:/media/tv:ro \
+  ghcr.io/hightower-blip/xenno-server:latest</pre></div>
+        </div>
+        <table class="specs">
+          <tr><th><code>-p 4000:4000</code></th><td>TVs find the server on port 4000.</td></tr>
+          <tr><th><code>/config</code></th><td>Xenno's library, pictures, watch history and settings. This is what to back up.</td></tr>
+          <tr><th><code>/media/…:ro</code></th><td>Your films and shows. Xenno never writes to these folders.</td></tr>
+          <tr><th><code>TZ</code></th><td>Your time zone, for "Tonight at …" and Filmmaker Mode's evening picture.</td></tr>
+          <tr><th><code>/dev/dri</code> <span class="note">(optional)</span></th><td>Converts pictures on an Intel or AMD graphics chip, for screens that can't play a film as it is.</td></tr>
+        </table>
+        <p class="note">Then open <code>http://&lt;your drive's address&gt;:4000/server</code> to set it up. Disc images (.iso) need the Mac or Windows version; disc folders work here.</p>
+      </div>
+
+      <div class="step" id="tv">
+        <p class="step-label">Step two</p>
+        <h2>Xenno on your TV</h2>
+        <p class="lead">Your server puts the app on your TV and sets it up for that screen.</p>
+        <div class="dl">
+          <div class="card">
+            <h3>Your TV <span class="tag">Beta</span></h3>
+            <p>Once your server is set up, it walks you through putting the app on your TV, step by step for your kind of TV. A few minutes, once; some TVs ask for their maker's developer mode first.</p>
+          </div>
+          <div class="card">
+            <h3>A computer or tablet at home</h3>
+            <p>Open your server's address in its web browser. Nothing to install.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" id="connect">
+        <p class="step-label">Step three</p>
+        <h2>Connect and watch</h2>
+        <p class="lead">Open Xenno on your TV. It finds your server by itself and shows a code.</p>
+        <div class="dl">
+          <div class="card"><h3>1. Approve</h3><p>The TV appears on your server page with the same code. Press <b>Approve</b>.</p></div>
+          <div class="card"><h3>2. Screen Match</h3><p>Xenno plays a few seconds of each kind of picture and sound, so every film reaches this TV at its best. Once, in about a minute.</p></div>
+          <div class="card"><h3>3. Press play</h3><p>Choose who's watching, and your cinema is open.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Xenno Pictures"><b>Xenno</b><span>Pictures</span></a>
+    <div class="cols">
+      <a href="download.html">Download</a>
+      <a href="download.html#docker">Docker and network drives</a>
+      <a href="faq.html">Questions</a>
+      <a href="beta.html">Join the beta</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="beta-terms.html">Beta terms</a>
+    </div>
+    <p class="credit">Downloading Xenno means accepting its terms of use. Posters and film details from TMDB: this product uses the TMDB API but is not endorsed or certified by TMDB. © 2026 Xenno Pictures.</p>
+  </div>
+</footer>
+<script>
+  // The Docker tabs, and Copy on each.
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  tabs.forEach((tab) =>
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }),
+  );
+  document.querySelectorAll('.copy').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.nextElementSibling.textContent);
+        b.textContent = 'Copied';
+      } catch {
+        b.textContent = 'Select and copy';
+      }
+      setTimeout(() => (b.textContent = 'Copy'), 2000);
+    }),
+  );
+</script>
+<script>
+  // Mac and Windows downloads are for invited testers: the code goes with the request, and
+  // Xenno's service checks it before sending the file.
+  document.querySelectorAll('[data-download]').forEach((b) => b.addEventListener('click', () => {
+    const code = document.getElementById('code').value.trim();
+    const note = document.getElementById('code-note');
+    if (!code) { note.textContent = 'Type your invite code first.'; document.getElementById('code').focus(); return; }
+    location.href = 'https://xenno.13-63-240-79.sslip.io/download?' + new URLSearchParams({ for: b.dataset.download, code });
+  }));
+</script>
+</body>
+</html>

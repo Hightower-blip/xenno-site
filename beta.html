@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the Xenno beta</title>
+<meta name="description" content="Xenno is in a private beta. Tell us your TV and what you'd run it on, and we'll send you a way in.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Poiret+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Xenno Pictures, home"><b>Xenno</b><span>Pictures</span></a>
+    <nav aria-label="Main">
+      <a href="./#quality">Screen Match</a>
+      <a href="./#repertory">Repertory</a>
+      <a href="./#plans">Plans</a>
+      <a href="download.html">Download</a>
+      <a href="faq.html">Questions</a>
+      <a class="btn small gold" href="beta.html" aria-current="page">Join the beta</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Private beta</p>
+        <h1>Join the beta</h1>
+        <p class="lead">The first beta is for up to 50 people, with as wide a mix of TVs and computers as we can find. Tell us about your setup and we'll be in touch.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <form class="form" id="waitlist" data-send="https://xenno.13-63-240-79.sslip.io/waitlist" novalidate>
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100"></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200"><small>Used only for the beta. We never share or sell it.</small></div>
+        <div class="field"><label for="tv">Your TV</label><input id="tv" name="tv" placeholder="Make and model" maxlength="200"><small>Add the year if you know it, and any other screens you'd watch on.</small></div>
+        <div class="field"><label for="server">What would run Xenno Server?</label>
+          <select id="server" name="server"><option value="">Choose…</option><option>Mac (Apple silicon)</option><option>Mac (Intel)</option><option>Windows PC</option><option>Network drive (NAS)</option><option>Linux machine</option><option>Not sure</option></select></div>
+        <div class="field"><label for="films">Roughly how many films and shows?</label>
+          <select id="films" name="films"><option value="">Choose…</option><option>Under 100</option><option>100 to 1,000</option><option>1,000 to 5,000</option><option>Over 5,000</option></select></div>
+        <div class="field"><label for="heard">Where did you hear about Xenno? <span class="note">(optional)</span></label><input id="heard" name="heard" maxlength="300"></div>
+        <div class="field" hidden aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="check"><input type="checkbox" id="agree" required><span>Email me about the beta. I can say stop at any time. <a href="privacy.html">Privacy</a></span></label>
+        <label class="check"><input type="checkbox" id="terms" name="terms" value="yes" required><span>I accept the <a href="beta-terms.html">beta terms</a>.</span></label>
+        <div class="actions"><button class="btn gold" type="submit">Join the beta</button><span class="note" id="form-note" role="status"></span></div>
+      </form>
+      <div class="sent" id="sent" hidden>
+        <h3>You're on the list.</h3>
+        <p style="margin-top: 8px">Thanks. We'll email you when there's a place for your setup.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Xenno Pictures"><b>Xenno</b><span>Pictures</span></a>
+    <div class="cols"><a href="download.html">Download</a><a href="faq.html">Questions</a><a href="beta.html">Join the beta</a><a href="privacy.html">Privacy</a><a href="beta-terms.html">Beta terms</a></div>
+    <p class="credit">© 2026 Xenno Pictures.</p>
+  </div>
+</footer>
+<script>
+  // Sends the form to the waitlist (cloud/server.js); says plainly if it can't.
+  const form = document.getElementById('waitlist');
+  const note = document.getElementById('form-note');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email ?? '')) return (note.textContent = 'Please check your email address.');
+    if (!document.getElementById('agree').checked) return (note.textContent = 'Please tick the box so we can email you.');
+    if (!document.getElementById('terms').checked) return (note.textContent = 'Please accept the beta terms to join.');
+    note.textContent = 'Sending…';
+    try {
+      const r = await fetch(form.dataset.send, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const reply = await r.json().catch(() => ({}));
+      if (!r.ok) return (note.textContent = reply.error ?? "That didn't go through. Please try again.");
+      form.hidden = true;
+      document.getElementById('sent').hidden = false;
+    } catch {
+      note.textContent = 'The beta list is taking a moment. Please try again shortly.';
+    }
+  });
+</script>
+</body>
+</html>
