@@ -69,7 +69,7 @@ code, pre { font: 400 14px/1.6 ui-monospace, 'SF Mono', Menlo, monospace; }
 .hero .actions { margin-top: 32px; }
 .hero .fine { margin-top: 16px; font-size: 15px; color: var(--muted); }
 .screen { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid rgba(216, 201, 168, 0.18); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); background: #000; }
-.screen img { width: 100%; height: auto; }
+.screen img, .screen video { display: block; width: 100%; height: auto; }
 .tv { padding: 10px; border-radius: 18px; background: #0B0607; border: 1px solid #2A1A19; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6); }
 .tv .screen { border-radius: 8px; box-shadow: none; }
 
@@ -192,3 +192,6 @@ footer .credit { font-size: 13px; color: var(--quiet); max-width: 760px; }
 
 /* The invite code above the Mac and Windows downloads. */
 .field.invite { max-width: 420px; margin: 18px 0 24px; }
+
+#teaser .tv { margin-top: 32px; }
+section.band#teaser + section.band { padding-top: clamp(64px, 9vw, 120px); }
